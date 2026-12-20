@@ -1,7 +1,8 @@
 [package]
 name = "vanguards-rs"
-version = "1.0.1"
-edition = "2021"
+version = "2.0.0"
+edition = "2024"
+rust-version = "1.88"
 description = "Enhanced security for Tor hidden services through vanguard relay selection"
 license = "Apache-2.0"
 authors = ["tn3w <tn3w@protonmail.com>"]
@@ -12,10 +13,6 @@ readme = "README.md"
 keywords = ["tor", "privacy", "vanguards", "hidden-service", "security"]
 categories = ["network-programming", "asynchronous", "cryptography"]
 
-[features]
-default = []
-integration = []
-
 [lib]
 name = "vanguards_rs"
 path = "src/lib.rs"
@@ -25,21 +22,17 @@ name = "vanguards-rs"
 path = "src/main.rs"
 
 [dependencies]
-stem-rs = "1.1"
-tokio = { version = "1.48", features = ["full"] }
+stem-rs = "1.2"
+tokio = { version = "1.48", features = ["macros", "net", "rt-multi-thread", "signal", "time"] }
 serde = { version = "1", features = ["derive"] }
 toml = "0.9"
 thiserror = "2"
 clap = { version = "4.5", features = ["derive", "env"] }
 tracing = "0.1"
 tracing-subscriber = { version = "0.3", features = ["env-filter"] }
-tracing-appender = "0.2"
-zeroize = { version = "1.8", features = ["derive"] }
 ipnetwork = "0.21"
-rand = "0.8"
+rand = "0.9"
 serde-pickle = "1.2"
 chrono = "0.4"
-
-[dev-dependencies]
-proptest = "1"
+base64 = "0.22"
 tempfile = "3"

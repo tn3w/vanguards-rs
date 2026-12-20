@@ -171,8 +171,7 @@
                                     Add these lines to your <code>torrc</code> configuration file:
                                 </p>
                                 <pre><code><span class="code-keyword">ControlPort</span> <span class="code-number">9051</span>
-<span class="code-keyword">CookieAuthentication</span> <span class="code-number">1</span>
-<span class="code-keyword">DataDirectory</span> <span class="code-string">/var/lib/tor</span></code></pre>
+<span class="code-keyword">CookieAuthentication</span> <span class="code-number">1</span></code></pre>
                                 <p class="step-hint">
                                     Or use Unix socket: <code>ControlSocket /run/tor/control</code>
                                 </p>
@@ -184,7 +183,7 @@
                                 <h3>Install vanguards-rs</h3>
                                 <p>Install via Cargo from crates.io:</p>
                                 <pre><code><span class="code-prompt">$</span> cargo install vanguards-rs</code></pre>
-                                <p class="step-hint">Requires Rust 1.70+ and Tokio runtime</p>
+                                <p class="step-hint">Requires Rust 1.88+ and Tor 0.4.7+</p>
                             </div>
                         </div>
                         <div class="quickstart-step">
@@ -218,8 +217,8 @@
                             <div class="protection-icon">🔒</div>
                             <h3>Guard Discovery Attacks</h3>
                             <p>
-                                Persistent vanguard relays at Layer 2 (4-8 relays, 1-45 day
-                                lifetime) and Layer 3 (4-8 relays, 1-48 hour lifetime) prevent
+                                Persistent vanguard relays at Layer 2 (4 relays, 1-12 day
+                                lifetime) and Layer 3 (8 relays, 1-48 hour lifetime) prevent
                                 attackers from identifying your entry guards through circuit
                                 manipulation and timing analysis.
                             </p>
@@ -392,15 +391,11 @@
                             <div class="cli-options">
                                 <div class="cli-option">
                                     <code>--one-shot-vanguards</code>
-                                    <span>Set vanguards once and exit immediately</span>
+                                    <span>Save vanguards to torrc and exit</span>
                                 </div>
                                 <div class="cli-option">
                                     <code>--loglevel &lt;LEVEL&gt;</code>
                                     <span>Log verbosity: debug, info, notice, warn, error</span>
-                                </div>
-                                <div class="cli-option">
-                                    <code>--close-circuits</code>
-                                    <span>Close suspicious circuits (default: true)</span>
                                 </div>
                             </div>
                         </div>
@@ -469,9 +464,9 @@ num_layer1_guards = <span class="code-number">2</span>
 num_layer2_guards = <span class="code-number">4</span>
 num_layer3_guards = <span class="code-number">8</span>
 
-<span class="code-comment"># Layer 2: 1-45 days</span>
+<span class="code-comment"># Layer 2: 1-12 days</span>
 min_layer2_lifetime_hours = <span class="code-number">24</span>
-max_layer2_lifetime_hours = <span class="code-number">1080</span>
+max_layer2_lifetime_hours = <span class="code-number">288</span>
 
 <span class="code-comment"># Layer 3: 1-48 hours</span>
 min_layer3_lifetime_hours = <span class="code-number">1</span>
@@ -506,7 +501,7 @@ use_max_use_to_bw_ratio = <span class="code-number">5.0</span></code></pre>
                         </p>
                     </div>
                     <div class="docs-grid">
-                        <a href="docs/api/" class="docs-link">
+                        <a href="docs/control/struct.Vanguards.html" class="docs-link">
                             <span class="docs-link-icon">🚀</span>
                             <div class="docs-link-text">
                                 <div class="docs-link-title">API</div>
