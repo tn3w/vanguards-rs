@@ -2,7 +2,7 @@ use std::collections::HashSet;
 use std::io::{BufReader, ErrorKind};
 use std::path::Path;
 
-use rand::Rng;
+use rand::RngExt;
 use serde::{Deserialize, Serialize};
 use tempfile::NamedTempFile;
 use tracing::debug;

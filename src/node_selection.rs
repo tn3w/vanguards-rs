@@ -119,7 +119,7 @@ impl Consensus {
         }
 
         let selected = candidates
-            .choose_multiple_weighted(&mut rand::rng(), count, |(_, weight)| *weight)
+            .sample_weighted(&mut rand::rng(), count, |(_, weight)| *weight)
             .map_err(|error| Error::Consensus(error.to_string()))?;
         Ok(selected.map(|(relay, _)| *relay).collect())
     }
